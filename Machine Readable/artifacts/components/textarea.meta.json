@@ -17,10 +17,16 @@
     "notes": [
       "Textarea shares the input Figma component set (Type=Textarea). Separate tsx file: textarea.tsx.",
       "footer > action is a primary Button instance — do not override internally.",
-      "Resize handle is native browser UI — not tokenised, cannot be styled."
+      "Resize handle is native browser UI — not tokenised, cannot be styled.",
+      "Composed header/footer pattern: the wrapper owns the surface fill (color/input/bg); header, footer, and the textarea itself are transparent so the card reads as one continuous surface in both themes. Do not set color/background/default on header/footer — it matches in light mode but diverges in dark (zinc/950 vs zinc/700)."
     ],
     "knownIssues": [],
     "changelog": [
+      {
+        "date": "2026-06-17",
+        "change": "Composed header/footer stories (WithHeader, WithFooter, WithHeaderAndFooter): unified surface — wrapper now carries color/input/bg, header/footer and textarea are bg-transparent. Fixes dark-mode gray band (header/footer were color/background/default = zinc/950 vs body color/input/bg = zinc/700). Story-only; component tsx unchanged.",
+        "breaking": false
+      },
       {
         "date": "2026-06-03",
         "change": "Invalid state: blue focus ring replaced with red ring using [&[aria-invalid]] compound selector. Prevents blue ring appearing on focused invalid field.",
@@ -28,7 +34,7 @@
       }
     ],
     "darkMode": {
-      "notes": "No known dark mode differences — all tokens are semantic and mode-aware.",
+      "notes": "Container fill uses color/input/bg (Dark: zinc/700) — one step lighter than surface/overlay so the textarea stands out from the panel. Disabled fill uses color/surface/muted (Dark: zinc/800).",
       "pairedSurfaceRisk": "None identified."
     }
   },
@@ -120,12 +126,12 @@
 
   "tokens": {
     "container": {
-      "Default": { "fill": "color/background/default", "stroke": "color/input/border" },
-      "Hover": { "fill": "color/background/default", "stroke": "color/border/hover" },
-      "Focused": { "fill": "color/background/default", "stroke": "color/border/focus" },
-      "Filled": { "fill": "color/background/default", "stroke": "color/input/border" },
-      "Disabled": { "fill": "color/background/muted", "stroke": "color/border/disabled" },
-      "Invalid": { "fill": "color/background/default", "stroke": "color/border/error" },
+      "Default": { "fill": "color/input/bg", "stroke": "color/input/border" },
+      "Hover": { "fill": "color/input/bg", "stroke": "color/border/hover" },
+      "Focused": { "fill": "color/input/bg", "stroke": "color/border/focus" },
+      "Filled": { "fill": "color/input/bg", "stroke": "color/input/border" },
+      "Disabled": { "fill": "color/surface/muted", "stroke": "color/border/disabled" },
+      "Invalid": { "fill": "color/input/bg", "stroke": "color/border/error" },
       "radius": "radius/md"
     },
     "typography": {
@@ -174,7 +180,7 @@
       },
       "disabled": {
         "opacity": null,
-        "fillOverride": "color/background/muted",
+        "fillOverride": "color/surface/muted",
         "borderOverride": "color/border/disabled",
         "textOverride": "color/text/disabled"
       }
@@ -249,7 +255,7 @@
       "WithCharacterCount", "AllStates"
     ],
     "decorators": ["none"],
-    "notes": "Invalid+focus: red ring via [&[aria-invalid]] compound selector — verified 2026-06-03."
+    "notes": "Invalid+focus: red ring via [&[aria-invalid]] compound selector — verified 2026-06-03. Composed header/footer stories share one continuous color/input/bg surface (wrapper-filled; header/footer/textarea transparent) — verified light + dark 2026-06-17."
   },
 
   "constraints": {

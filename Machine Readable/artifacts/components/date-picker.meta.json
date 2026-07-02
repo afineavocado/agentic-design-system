@@ -41,19 +41,19 @@
   "tokens": {
     "trigger": {
       "Closed": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/input/border"
       },
       "Hover": {
-        "fill": "color/background/subtle",
+        "fill": "color/input/bg",
         "stroke": "color/input/border"
       },
       "Focus": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/border/focus"
       },
       "Open": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/border/default"
       },
       "radius": "radius/md",
@@ -61,6 +61,14 @@
       "height": 36
     },
     "placeholder": "color/input/placeholder",
+    "dateFormat": {
+      "pattern": "MMM d, yyyy",
+      "example": "Jun 18, 2026",
+      "rangePattern": "MMM d, yyyy – MMM d, yyyy",
+      "rangeExample": "Jun 17, 2026 – Jul 14, 2026",
+      "library": "date-fns format()",
+      "rationale": "Unambiguous across locales — avoids day/month order confusion (e.g. 06/07 reads differently in US vs UK). Always use this pattern for any date display in the system — never a numeric-only format."
+    },
     "calendarOpenFill": "color/background/default",
     "states": {
       "invalid": {
@@ -171,6 +179,11 @@
     ],
     "knownIssues": [],
     "changelog": [
+      {
+        "date": "2026-06-08",
+        "change": "Documented date display format rule (tokens.dateFormat) — \"MMM d, yyyy\" pattern via date-fns, e.g. \"Jun 18, 2026\". Codifies existing implementation, not a behavior change.",
+        "breaking": false
+      },
       {
         "date": "2026-06-03",
         "change": "Trigger icon moved from leading to trailing position.",

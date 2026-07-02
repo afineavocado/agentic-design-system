@@ -34,7 +34,7 @@
       "fill": "color/background/inverted"
     },
     "popup": {
-      "fill": "color/surface/overlay",
+      "fill": "color/surface/default",
       "stroke": "color/border/default",
       "strokeWeight": 1,
       "strokeAlign": "inside",
@@ -50,7 +50,7 @@
       "paddingTopBottom": "spacing/component/xl",
       "paddingLeftRight": "spacing/component/lg",
       "gap": "spacing/component/xs",
-      "titleFill": "color/surface/overlay/foreground",
+      "titleFill": "color/surface/default/foreground",
       "descriptionFill": "color/text/secondary"
     },
     "body": {
@@ -208,7 +208,7 @@
     "knownIssues": [],
     "changelog": [],
     "darkMode": {
-      "notes": "No known dark mode differences — all tokens are semantic and mode-aware.",
+      "notes": "Popup fill uses color/surface/default (Dark: zinc/900) — matches shadcn --card. Previously surface/overlay (zinc/800); changed to align with shadcn card/popover hierarchy.",
       "pairedSurfaceRisk": "None identified."
     }
   },

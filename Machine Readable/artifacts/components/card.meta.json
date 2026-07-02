@@ -49,7 +49,8 @@
       "strokeBorder": "color/border/strong",
       "strokeBorderNote": "Property 1=Border only uses color/border/strong",
       "radius": "radius/lg",
-      "padding": "spacing/component/xl",
+      "padding": "spacing/component/lg",
+      "paddingNote": "16px default (data/dashboard density). Pass spacing/component/xl (24px) for prose/feature cards, spacing/component/md (12px) for dense. See Card Layout ground rules.",
       "gap": "spacing/component/lg"
     },
     "cardHeader": {
@@ -225,7 +226,13 @@
       "Card variants are example compositions, not closed modes — any interior structure is valid as long as the shell tokens are preserved."
     ],
     "knownIssues": [],
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-06-17",
+        "change": "Default padding reduced from spacing/component/xl (24px) to spacing/component/lg (16px) — 24px read as over-padded on data/dashboard cards. 16px is now the data/default density; override to xl (24px) for prose/feature cards. Per Card Layout ground rules in agentic-design-system.md.",
+        "breaking": false
+      }
+    ],
     "darkMode": {
       "notes": "No known dark mode differences — all tokens are semantic and mode-aware.",
       "pairedSurfaceRisk": "None identified."

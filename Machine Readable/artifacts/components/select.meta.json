@@ -57,28 +57,28 @@
   "tokens": {
     "triggerContainer": {
       "Default": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/input/border"
       },
       "Hover": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/border/hover"
       },
       "Open": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/border/focus",
         "effect": "focus/ring"
       },
       "Filled": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/input/border"
       },
       "Disabled": {
-        "fill": "color/background/muted",
+        "fill": "color/surface/muted",
         "stroke": "color/border/disabled"
       },
       "Invalid": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/border/error"
       },
       "radius": "radius/md"

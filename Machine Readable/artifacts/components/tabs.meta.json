@@ -133,6 +133,7 @@
         "indicatorOpacity": 0
       }
     },
+    "_iconRule": "Optional leading icon (14x14, stroke-based) tracks the trigger's fg per state (Paired icon rule) — same token as the label. Never color/icon/*. Gap icon↔label: Default 6px (spacing/component/xs-plus), Line 4px (spacing/component/xs).",
     "indicator": {
       "fill": "color/brand/primary",
       "height": 2
@@ -152,6 +153,7 @@
   },
   "composition": {
     "tabTrigger": [
+      "icon (optional leading, 14x14, stroke-based) — tracks label fg per state",
       "label",
       "indicator for Type=Line"
     ],
@@ -270,7 +272,13 @@
       "R8 reviewed 2026-05-28: fill on the tab-trigger instance root inside tab-list is intentional. State=Active prop corrected on the embedded tab-trigger in Variant=Default (H + V)."
     ],
     "knownIssues": [],
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-06-17",
+        "change": "Added optional leading icon (14x14, stroke-based) to tab-trigger. Icon stroke follows the Paired icon rule — tracks the label's fg per state (text/secondary, surface/default/foreground, text/disabled), not color/icon/*. Rebound on all 7 variants; icon now brightens with the label in Active. Gap icon↔label: Default 6px, Line 4px (Line gap doc corrected from 2px). Verified in Figma.",
+        "breaking": false
+      }
+    ],
     "darkMode": {
       "notes": "No known dark mode differences — all tokens are semantic and mode-aware.",
       "pairedSurfaceRisk": "None identified."
@@ -290,6 +298,8 @@
     "stories": [
       "Default",
       "Line",
+      "WithIcon",
+      "LineWithIcon",
       "Vertical",
       "WithDisabled",
       "LineWithDisabled",

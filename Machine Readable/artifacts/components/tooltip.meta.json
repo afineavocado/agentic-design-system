@@ -35,8 +35,8 @@
   },
   "tokens": {
     "componentTokens": {
-      "tooltip/bg": "color/zinc/900",
-      "tooltip/fg": "color/white"
+      "tooltip/bg": "color/background/inverted",
+      "tooltip/fg": "color/background/inverted/foreground"
     },
     "bubble": {
       "fill": "tooltip/bg",
@@ -171,7 +171,7 @@
     "version": "3.0",
     "openQuestions": [],
     "notes": [
-      "Tooltip intentionally aliases primitive tokens through component tokens."
+      "Tooltip aliases semantic tokens through component tokens — tooltip/bg → color/background/inverted, tooltip/fg → color/background/inverted/foreground. Auto-inverts per mode: dark bubble in light, light bubble in dark."
     ],
     "knownIssues": [],
     "changelog": [
@@ -182,7 +182,7 @@
       }
     ],
     "darkMode": {
-      "notes": "No known dark mode differences — all tokens are semantic and mode-aware.",
+      "notes": "Tooltip auto-inverts: Light = zinc/900 bg / white text, Dark = zinc/50 bg / black text. Achieved via color/background/inverted semantic alias — no component-level dark override needed.",
       "pairedSurfaceRisk": "None identified."
     }
   },

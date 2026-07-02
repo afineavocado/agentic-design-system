@@ -48,8 +48,8 @@
       "default": "Default",
       "intent": {
         "Default": "No fill, no stroke — inherits parent surface. Use inside bordered containers.",
-        "Outline": "White fill + color/border/default stroke + radius/lg. Standalone card-like boundary.",
-        "Muted": "color/background/muted fill + radius/lg, no stroke. Subtle tint for alternating/highlighted rows."
+        "Outline": "color/surface/default fill + color/border/default stroke + radius/lg. Standalone card-like boundary.",
+        "Muted": "color/surface/muted fill + radius/lg, no stroke. Subtle tint for alternating/highlighted rows."
       }
     },
     "Size": {
@@ -98,24 +98,24 @@
         "radius": "radius/lg"
       },
       "Outline": {
-        "fill": "color/background/default",
+        "fill": "color/surface/default",
         "stroke": "color/border/default",
         "radius": "radius/lg"
       },
       "Muted": {
-        "fill": "color/background/muted",
+        "fill": "color/surface/muted",
         "stroke": "none",
         "radius": "radius/lg"
       }
     },
     "text": {
-      "title": "color/background/default/foreground",
-      "description": "color/background/muted/foreground",
+      "title": "color/surface/default/foreground",
+      "description": "color/surface/muted/foreground",
       "textGap": "spacing/component/xxs"
     },
     "leadingElements": {
       "Icon": {
-        "iconStroke": "color/background/default/foreground"
+        "iconStroke": "color/surface/default/foreground"
       },
       "Avatar": {
         "fallbackFill": "color/surface/muted"
@@ -124,11 +124,11 @@
         "fill": "IMAGE fill — replace with actual src in implementation"
       },
       "Header": {
-        "fill": "color/background/muted",
+        "fill": "color/surface/muted",
         "notes": "Replace with real cover image in implementation"
       },
       "Link": {
-        "chevronStroke": "color/background/default/foreground"
+        "chevronStroke": "color/surface/default/foreground"
       }
     },
     "actionSlot": {
@@ -161,7 +161,7 @@
       "Tab to focus action-slot button (or full row for Type=Link)",
       "Enter / Space to activate"
     ],
-    "noBuiltInState": "item has no hover, focus, active, or selected state built in. Hover treatment is parent-level (e.g. row background to color/background/accent)."
+    "noBuiltInState": "item has no hover, focus, active, or selected state built in. Hover treatment is parent-level (e.g. row background to color/surface/accent — the Type=Link variant applies this directly via hover:bg-[var(--color-surface-accent)])."
   },
   "accessibility": {
     "TypeLink": "Wrap in <a href='...'> or <button> — gives accessible role and focus target.",
@@ -330,9 +330,15 @@
       "Type=Header and Type=Link only have Variant=Default in smaller sizes (Sm/Xs)."
     ],
     "knownIssues": [],
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-06-15",
+        "change": "Fixed token-ladder mismatch: container fill, title/description text, leading/trailing icon strokes, Header placeholder fill, and Link hover state were all bound to color/background/* (page-level ladder). Item is a component-level surface (list row, like Card), so rebound to color/surface/* equivalents: Outline fill → surface/default, Muted fill → surface/muted, title → surface/default/foreground, description → surface/muted/foreground, icon strokes → surface/default/foreground, Header placeholder → surface/muted, Link hover → surface/accent. Fixed in Figma (65:815, 243 bindings across 54 variants), item.meta.json, Item.md, item.tsx, and Item.stories.tsx.",
+        "breaking": false
+      }
+    ],
     "darkMode": {
-      "notes": "No known dark mode differences — all tokens are semantic and mode-aware.",
+      "notes": "No known dark mode differences — all tokens are semantic and mode-aware. The color/surface/* ladder (now used throughout) has correct Dark-mode values as of the 2026-06-15 dark mode pass.",
       "pairedSurfaceRisk": "None identified."
     }
   },

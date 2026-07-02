@@ -72,28 +72,28 @@
   "tokens": {
     "container": {
       "Default": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/input/border"
       },
       "Hover": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/border/hover"
       },
       "Focused": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/border/focus",
         "effect": "focus/ring"
       },
       "Filled": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/input/border"
       },
       "Disabled": {
-        "fill": "color/background/muted",
+        "fill": "color/surface/muted",
         "stroke": "color/border/disabled"
       },
       "Invalid": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/border/error"
       },
       "radius": "radius/md"
@@ -252,7 +252,7 @@
       }
     ],
     "darkMode": {
-      "notes": "No known dark mode differences — all tokens are semantic and mode-aware.",
+      "notes": "Container fill uses color/input/bg (Dark: zinc/700) — one step lighter than surface/overlay so inputs stand out from the panel. Disabled fill uses color/surface/muted (Dark: zinc/800).",
       "pairedSurfaceRisk": "None identified."
     }
   },

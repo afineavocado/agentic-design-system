@@ -108,7 +108,6 @@ Shared support files:
 
 ```txt
 codex plan/artifacts/schema/component-meta.schema.json
-codex plan/artifacts/status.md
 codex plan/artifacts/review-report.md
 ```
 
@@ -368,4 +367,4 @@ After generating artifacts, run:
 node "codex plan/validate-artifacts.mjs"
 ```
 
-The artifact batch is not complete until validation passes and `artifacts/status.md` is updated.
+The artifact batch is not complete until validation passes.

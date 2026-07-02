@@ -82,7 +82,11 @@
       "Disabled": "color/text/disabled"
     },
     "icon": {
-      "DefaultHoverFocus": "color/icon/default",
+      "_rule": "Paired icon — tracks the label's foreground per state (currentColor), never a fixed color/icon/*.",
+      "NonCurrent Default": "color/text/secondary",
+      "NonCurrent Hover": "color/background/default/foreground",
+      "NonCurrent Focus": "color/background/default/foreground",
+      "Current": "color/background/default/foreground",
       "Disabled": "color/text/disabled"
     },
     "focus": {
@@ -207,10 +211,17 @@
     "version": "3.0",
     "openQuestions": [],
     "notes": [
-      "Source markdown has no open questions."
+      "Source markdown has no open questions.",
+      "Figma-only variable `breadcrumb/breadcrum` (Components collection) aliases spacing/component/xs (4px) — INTENTIONAL and NOT exported to JSON/CSS. It exists purely as a designer-facing reference so designers in Figma can see the item↔separator gap (4px) without reading the CSS. Do not flag as token drift; in code the gap is the semantic spacing/component/xs alias."
     ],
     "knownIssues": [],
-    "changelog": [],
+    "changelog": [
+      {
+        "date": "2026-06-17",
+        "change": "Leading icon now follows the system Paired icon rule — tracks the label's foreground per state (currentColor) instead of a fixed color/icon/default. Rebound icon strokes on all 8 Icon=True variants to match the label token (text/secondary, background/default/foreground, or text/disabled per Current × State). Disabled already matched. Verified in Figma.",
+        "breaking": false
+      }
+    ],
     "darkMode": {
       "notes": "No known dark mode differences — all tokens are semantic and mode-aware.",
       "pairedSurfaceRisk": "None identified."

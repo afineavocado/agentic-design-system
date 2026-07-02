@@ -70,26 +70,26 @@
   "tokens": {
     "slot": {
       "Empty": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/border/default"
       },
       "Active": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/border/focus",
         "cursorFill": "color/background/default/foreground"
       },
       "Filled": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/border/default",
         "placeholderFill": "color/background/default/foreground"
       },
       "Disabled": {
-        "fill": "color/background/muted",
+        "fill": "color/surface/muted",
         "stroke": "color/border/disabled",
         "placeholderFill": "color/text/disabled"
       },
       "Invalid": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/border/error",
         "placeholderFill": "color/background/default/foreground"
       },

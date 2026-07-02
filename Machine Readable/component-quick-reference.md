@@ -126,7 +126,7 @@ Each entry links to its artifact file and Storybook story — open those for ful
 
 **vs `select`:** 2–5 mutually exclusive options where seeing all at once aids the decision → use `radio`
 
-→ Artifact: `Machine Readable/artifacts/components/radio.meta.json` · Storybook: `Forms/Radio`
+→ Artifact: `Machine Readable/artifacts/components/radio-group.meta.json` · Storybook: `Forms/RadioGroup`
 
 ---
 

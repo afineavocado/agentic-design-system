@@ -302,7 +302,7 @@ color/text/secondary · disabled · invalid · warning · success · inverse
 color/text/link · link-hover · link-active
 
 color/border/subtle · default · hover · strong · focus · disabled · error · success · warning
-color/input/border · color/input/placeholder · color/ring
+color/input/bg · color/input/border · color/input/placeholder · color/ring
 
 color/brand/primary · primary/foreground · primary-hover · primary-active
 color/brand/secondary · secondary/foreground · secondary-hover · secondary-active
@@ -327,7 +327,8 @@ color/sidebar/accent · accent/foreground · border · ring
 - **`color/brand/destructive` ≠ `color/status/danger`** — destructive = delete button fill; danger = error status indicator. Never swap.
 - **Paired-surface rule:** `[token]/foreground` is only valid when the background IS the matching `[token]`. Wrong surface = wrong value in dark mode.
 - **`color/brand/destructive` is a fill, never a text color.** Use `color/text/invalid` for error text.
-- **`color/surface/*`** = component surfaces · **`color/background/*`** = page-level structure. Use `color/surface/overlay` for dropdowns/modals, never `color/surface/default`.
+- **`color/surface/*`** = component surfaces · **`color/background/*`** = page-level structure. Use `color/surface/overlay` for dropdowns/popovers/menus. Use `color/surface/default` for dialogs, drawers, and cards — never swap these two.
+- **`color/input/bg`** = active input fill (zinc/700 dark) — intentionally lighter than `color/surface/overlay` so inputs stand out from panels. `color/surface/muted` = disabled input fill.
 - **`color/background/accent`** = interactive hover tint (ghost/outline hover, menu row hover) — not a CTA fill.
 - **`color/status/warning/foreground`** uses `zinc/900` (dark text) — yellow fails WCAG with white.
 - **Icons standalone:** use `color/icon/*` · **icons in filled containers:** use the container's `/foreground`. Never mix.
@@ -377,6 +378,7 @@ spacing/layout/xl      →  {spacing/16}  = 64px
 - `overflow-auto` — scroll (requires explicit `height` or `max-height`)
 - `overflow-x-auto` — horizontal scroll (tables, code blocks)
 - `overflow-y-auto` — vertical scroll (sidebars, list panels)
+- **Scrollbar styling:** themed globally in `globals.css` (base layer). Thumb = `color/border/strong` (zinc/400 light · zinc/500 dark), transparent track, `radius/full`, 8px. Auto-switches in dark mode. Native OS scrollbars ignore tokens — never rely on them. Opt out per-element with `scrollbar-none` / `scrollbar-width: none` (e.g. calendar).
 
 **Position:**
 - `static` default · `relative` = positioning context for absolute children
@@ -499,12 +501,12 @@ Grid Styles and Z-Index are Figma-only (not variables). Z-index variables in Col
 
 ### Tooltip
 
-| Token | Resolves to | Value | Notes |
-|---|---|---|---|
-| `tooltip/bg` | `color/zinc/900` | `#18181b` | Fixed dark — never inverts |
-| `tooltip/fg` | `color/white` | `#ffffff` | Fixed white — never inverts |
+| Token | Resolves to | Light value | Dark value | Notes |
+|---|---|---|---|---|
+| `tooltip/bg` | `color/background/inverted` | `#18181b` (zinc/900) | `#fafafa` (zinc/50) | Aliases semantic token — auto-inverts in dark mode |
+| `tooltip/fg` | `color/background/inverted/foreground` | `#ffffff` | `#000000` | Paired foreground — auto-inverts with bg |
 
-Aliases primitives directly — tooltip is intentionally always-dark regardless of theme.
+Aliases `color/background/inverted` — tooltip bg/fg auto-invert when the `.dark` class is applied. Light mode: dark bubble with white text. Dark mode: light bubble with black text. No component-level `dark:` override needed.
 
 ### Table
 
@@ -594,6 +596,36 @@ Examples: `ButtonGroup`, `Field`, `Card`, `Dialog`, `Popover`, `Form`
 **Variant vs Example:** If the doc gives a configuration a distinct name (Range Picker, Input, Date of Birth) → it's a **variant**. If children are truly variable → it's an **example frame**. Default to variants.
 
 Common containers in shadcn/ui: `ButtonGroup Field FieldGroup Card Dialog Sheet Popover Tooltip Form InputGroup`
+
+---
+
+## Card Layout — Ground Rules
+
+Cards are containers — we can't enumerate every possible card, so these rules let AI compose a *decent* card for any content without a catalog. Aligned with shadcn's Card model.
+
+**Anatomy:** `Card > [CardHeader: CardTitle + optional action (right-aligned)] + CardContent + [CardFooter: actions]`. One title per card; one purpose per card.
+
+**Padding — match density (the #1 thing to get right):**
+
+| Card type | Padding | Token |
+|---|---|---|
+| Data · dashboard · KPI · form · list | **16px** | `spacing/component/lg` |
+| Dense (sidebars, compact widgets) | 12px | `spacing/component/md` |
+| Content · prose · feature/marketing | 24px | `spacing/component/xl` |
+
+**Default to 16px.** 24px reads as "huge" on data-dense cards — reserve it for prose/feature cards. The `Card` component default is **16px** (`spacing/component/lg`) — override with `className="p-[var(--spacing-component-xl)]"` for prose/feature cards or `p-[var(--spacing-component-md)]` for dense ones.
+
+**Spacing rhythm:** section gap inside a card = `spacing/component/lg` (16px); micro-gaps (label↔value, title↔description) = `spacing/component/xs` (4px). A grid of cards uses the **same gap as the card padding** (16px) so the whole page reads on one rhythm.
+
+**Edge-to-edge children (tables, images, lists):** these should reach the card's edges, not float inside padding. Drop the horizontal padding on that child, *or* give the element its own border + radius so the card boundary frames it. Never leave a table floating with large padding and no border.
+
+**Tokens (always semantic, never raw hex):** fill `color/surface/overlay` · border `color/border/default` · radius `radius/lg` · title `color/surface/overlay/foreground` · description `color/text/secondary`.
+
+**For "decent by default":**
+- One clear title; supporting copy in `CardDescription` (secondary color).
+- Primary action right-aligned in the header **or** footer — not both.
+- Split unrelated content into separate cards rather than one busy card.
+- Cards stack/grid with consistent 16px gaps; align heights within a row.
 
 ---
 
@@ -736,8 +768,10 @@ Use when:    Labels on secondary badges, text on chip fills, any content on colo
 Do not use:  On any other surface — pairs exclusively with color/surface/accent
 
 color/surface/overlay
-Intent:      Elevated floating surface — highest z-level
-Use when:    Dropdowns, tooltips, popovers, modals, command palettes, context menus
+Intent:      Elevated floating surface — dropdowns and menus one step above cards
+Use when:    Select dropdowns, combobox popups, date-picker calendars, popovers, command palettes, context menus
+Do not use:  Dialogs, drawers — use color/surface/default (same elevation as cards; zinc/900 in dark)
+Do not use:  Tooltips — use tooltip/bg (aliases color/background/inverted for auto-inversion)
 Do not use:  Flat inline content or cards — use color/surface/default
 Foreground:  color/surface/overlay/foreground
 
@@ -876,6 +910,13 @@ Intent:      Border communicating a caution state
 Use when:    Input border for cautionary validation, warning-state form controls
 Do not use:  Error state borders — use color/border/error
 
+color/input/bg
+Intent:      Background fill for active (non-disabled) input-type components
+Use when:    Text inputs, selects, textareas, comboboxes, search fields, date-pickers — any interactive input trigger
+Do not use:  Disabled inputs — use color/surface/muted
+Do not use:  Dropdown panels — use color/surface/overlay
+Note:        White (#ffffff) in light mode · Zinc/700 (#3f3f46) in dark — intentionally lighter than color/surface/overlay (zinc/800) so inputs stand out from surrounding panels
+
 color/input/border
 Intent:      Input field boundary — intentionally one step darker than color/border/default
 Use when:    Text inputs, selects, textareas, comboboxes, search fields
@@ -886,7 +927,7 @@ color/input/placeholder
 Intent:      Placeholder text color inside all input-type components
 Use when:    The placeholder prop on inputs, selects, textareas, comboboxes, search fields
 Do not use:  Actual typed content — use color/surface/default/foreground or color/background/default/foreground
-Note:        Zinc/400 — lighter than default text to signal "not yet filled in"
+Note:        Zinc/500 (#71717a) in light mode · Zinc/400 (#a1a1aa) in dark — lighter than default text to signal "not yet filled in"
 
 color/ring
 Intent:      Root focus color — the single semantic source for all focus ring strokes
@@ -1100,6 +1141,10 @@ Do not use:  Focus rings outside the sidebar — use color/ring
 | `color/status/danger` | `color/status/danger/foreground` |
 | No fill (ghost, link, plain) | `color/icon/default` or `color/text/link` |
 
+**Paired icon rule (leading/inline icon + label = one unit):** an icon sitting next to a label inside an interactive element — **tab, breadcrumb item, menu item, button, list row** — must **track the label's foreground token for every state** (the CSS `currentColor` model). They move together: if the label is `color/text/secondary` at rest and `color/surface/default/foreground` when active, the icon's stroke matches at each state. **Never give a paired icon a fixed `color/icon/*`** — it won't follow hover/active and breaks the "one unit" reading.
+
+**When to use `color/icon/*` instead:** only for **standalone** icons whose color is set by their *own* role, not by an adjacent label — e.g. the leading search icon in an input field, status icons in an alert (`color/icon/danger` etc.), decorative icons beside body copy. Note `color/icon/default` resolves to **full foreground strength** (zinc/900 light), not a muted tone — for a muted standalone icon use `color/icon/muted`.
+
 ---
 
 ### Chart tokens
@@ -1162,6 +1207,50 @@ color/background/card ← DEPRECATED (v2.0)
 Replaced by: color/surface/default
 Reason: Consolidated into surface layer
 ```
+
+---
+
+## Dark Mode in Code
+
+### How dark mode is activated
+
+Dark mode is triggered by adding the `.dark` class to a parent element (typically `<html>`). This variant is configured in `src/app/globals.css`:
+
+```css
+@custom-variant dark (&:is(.dark *));
+```
+
+This tells Tailwind v4 that any `dark:` utility applies when the element is a descendant of `.dark`. Toggling `.dark` on `<html>` switches the entire app.
+
+### Token overrides — `tokens.css`
+
+All dark mode token values live in a `.dark {}` block appended to `src/app/tokens.css`, after the `:root {}` light-mode block. The Style Dictionary build (`node sd.build.mjs`) outputs **light-mode only** — the `.dark` block is **generated from the Figma Semantics + Components "Dark" mode** (the source of truth), not hand-authored. Only tokens whose dark value differs from light are overridden; the rest inherit `:root`. Component tokens (`--button-*`, `--tooltip-*`) need explicit dark overrides because SD emits resolved hex (no `var()` cascade). To regenerate: pull each token's Dark-mode value from Figma via figma-cli and rewrite the block.
+
+Zinc elevation hierarchy in dark mode:
+
+| Token | Light | Dark | Role |
+|---|---|---|---|
+| `--color-background-default` | #ffffff | #09090b (zinc/950) | Page canvas |
+| `--color-surface-default` | #ffffff | #18181b (zinc/900) | Cards · dialogs · drawers |
+| `--color-surface-overlay` | #ffffff | #27272a (zinc/800) | Dropdowns · popovers · menus |
+| `--color-surface-muted` | #f4f4f5 | #27272a (zinc/800) | Disabled input fills |
+| `--color-input-bg` | #ffffff | #3f3f46 (zinc/700) | Active input backgrounds |
+| `--color-background-inverted` | #18181b | #fafafa (zinc/50) | Tooltip bg (auto-inverts) |
+| `--color-input-border` | #d4d4d8 | #52525b (zinc/600) | Input field border |
+| `--color-border-default` | #e4e4e7 | #3f3f46 (zinc/700) | Standard borders |
+| `--color-border-disabled` | #e4e4e7 | #3f3f46 (zinc/700) | Disabled element borders |
+| `--color-input-placeholder` | #71717a (zinc/500) | #a1a1aa (zinc/400) | Placeholder text |
+
+### Tooltip auto-inversion
+
+`tooltip/bg` aliases `color/background/inverted`. In light mode that's zinc/900 (dark bubble). In `.dark`, `color/background/inverted` is overridden to zinc/50 (light bubble). No component-level `dark:` class needed — the semantic alias cascades automatically.
+
+### Adding new dark values
+
+When a new semantic token needs a dark-mode override:
+1. Add the light value to `:root {}` in `tokens.css` (and to `semantics.tokens.json` for SD)
+2. Add the corresponding dark value to `.dark {}` in `tokens.css`
+3. Re-export from Figma and run `node sd.build.mjs` to sync `output/css/variables.css` (light-mode only output)
 
 ---
 

@@ -115,32 +115,32 @@
   "tokens": {
     "triggerContainer": {
       "Default": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/input/border"
       },
       "Hover": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/border/hover"
       },
       "Open": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/border/focus",
         "effect": "focus/ring"
       },
       "Filled": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/input/border"
       },
       "Filled-chips": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/input/border"
       },
       "Invalid": {
-        "fill": "color/background/default",
+        "fill": "color/input/bg",
         "stroke": "color/border/error"
       },
       "Disabled": {
-        "fill": "color/background/muted",
+        "fill": "color/surface/muted",
         "stroke": "color/border/disabled"
       },
       "radius": "radius/lg"
@@ -311,8 +311,13 @@
     ],
     "changelog": [
       {
+        "date": "2026-06-17",
+        "change": "Dropdown width fix: was hardcoded w-[280px]. Root cause of misalignment — Base UI anchors the Positioner to the Input (~50px narrower than the bordered Trigger box due to padding + chevron), so --anchor-width measured 230px not 280px. Fix: ref the Combobox.Trigger and pass anchor={triggerRef} to the Positioner; Positioner uses w-[var(--anchor-width)] min-w-[200px], Popup w-full. Now the dropdown matches the full trigger width. Single-select + multi-select. Tag-input uses absolute left-0/right-0 and was unaffected. Verified in-browser (trigger 280 = dropdown 280).",
+        "breaking": false
+      },
+      {
         "date": "2026-06-03",
-        "change": "Added Type=Tag Input variant (free-form chip creation). Dropdown: radius/lg, p-0.5, gap-0.5, h-8 items, px-2. Invalid state: red ring via [&[data-popup-open]] compound selector. Dropdown width hardcoded to 280px.",
+        "change": "Added Type=Tag Input variant (free-form chip creation). Dropdown: radius/lg, p-0.5, gap-0.5, h-8 items, px-2. Invalid state: red ring via [&[data-popup-open]] compound selector.",
         "breaking": false
       },
       {
